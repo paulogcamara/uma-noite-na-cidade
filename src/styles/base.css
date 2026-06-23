@@ -1,0 +1,10 @@
+@import "./scenes.css";
+
+:root { color-scheme: dark; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #05060a; color: #f5f5f5; font-family: system-ui, sans-serif; }
+/* Lenis controla o scroll; o html nao deve rolar nativamente em paralelo */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+#app { width: 100%; }
+.scene { position: relative; width: 100%; min-height: 100vh; }
