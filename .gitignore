@@ -7,3 +7,6 @@ node_modules/
 # Midia bruta intermediaria (clipes Veo e frames extraidos antes da otimizacao)
 /media-raw/
 /.build/
+
+# artefatos de teste local
+shoot.mjs

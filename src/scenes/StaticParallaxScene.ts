@@ -44,8 +44,10 @@ export class StaticParallaxScene implements Scene {
   update(progress: number) {
     for (const img of this.els) {
       const depth = Number(img.dataset.depth);
-      const shift = mapRange(progress, 0, 1, 0, -12 * depth); // camadas frontais movem mais
-      img.style.transform = `translate3d(0, ${shift}vh, 0) scale(1.15)`;
+      // Ken Burns: leve deslize vertical (camadas frontais movem mais) + zoom lento
+      const shift = mapRange(progress, 0, 1, 4, -8) * (0.4 + depth);
+      const scale = 1.14 + progress * 0.12;
+      img.style.transform = `translate3d(0, ${shift}vh, 0) scale(${scale})`;
     }
   }
 

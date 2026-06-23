@@ -90,7 +90,9 @@ Scripts existentes em `C:\Users\paulo.camara\Desktop\DAS\scripts\media`. Executa
 
 As imagens estáticas do Ato I saem direto do Nano Banana, sem passar pelo Veo. Antes de produzir em volume, rodar um clipe-teste curto do Veo para confirmar o billing na prática.
 
-Tratamento de marca: é um tributo de portfólio (fan work). Nos prompts, descrever como homenagem ("herói mascarado de teia, traje vermelho e azul, balançando entre arranha-céus") para o gerador colaborar sem travar em marca registrada, preservando a identidade inconfundível.
+Tratamento de marca (decisão atualizada em 2026-06-23, após teste real): o gerador de imagem (Nano Banana) libera o Aranha literal, mas o gerador de vídeo (Veo) BARRA personagem de terceiros por guardrail ("third-party content"). Teste comprovou que o Veo gera lindamente um herói-aranha ORIGINAL. Decisão travada: usar um herói mascarado original (inspirado no Aranha) em TODOS os atos, para coerência total e 100% de gerabilidade em vídeo. É também o correto para portfólio público.
+
+**Âncora visual do herói (repetir em todo prompt):** "a lean acrobatic masked vigilante in a sleek crimson-red and deep-navy-blue skin-tight suit, smooth dark visor mask with no visible eyes, subtle angular panel lines, no emblem". Gatilhos PROIBIDOS nos prompts (tripam o guardrail): "Spider-Man", "Spider-Verse", "web-slinger", "web". Para balanço, usar "thin grapple cable", não "teia".
 
 ---
 

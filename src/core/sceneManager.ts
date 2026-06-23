@@ -50,16 +50,16 @@ export class SceneManager {
       // pre-carrega o ato quando o usuario esta a menos de 1.5 viewport de distancia
       const near = scrollY > range.start - window.innerHeight * 1.5 && scrollY < range.end + window.innerHeight;
       if (near && !this.loadedActs.has(scene.act)) {
-        this.loadedActs.add(scene.act);
-        this.loadAct(scene.act);
+        this.preload(scene.act).catch((e) => console.error(`falha ao carregar ${scene.act}`, e));
       }
       scene.update(p);
     }
   }
 
-  private loadAct(act: Act) {
-    Promise.all(this.scenes.filter((s) => s.act === act).map((s) => s.load())).catch((e) =>
-      console.error(`falha ao carregar ${act}`, e),
-    );
+  /** carrega (uma unica vez) todas as cenas de um ato; pode ser chamado manualmente */
+  async preload(act: Act): Promise<void> {
+    if (this.loadedActs.has(act)) return;
+    this.loadedActs.add(act);
+    await Promise.all(this.scenes.filter((s) => s.act === act).map((s) => s.load()));
   }
 }
