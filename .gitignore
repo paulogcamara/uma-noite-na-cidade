@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.DS_Store
+*.log
+
+# Mídia bruta intermediária (clipes Veo e frames extraídos antes da otimização)
+/media-raw/
+/.build/
