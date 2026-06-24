@@ -6,13 +6,6 @@
 .parallax-holder { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
 .parallax-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 
-/* Microtexto de cena */
-.scene-caption {
-  position: sticky; top: 0; transform: translateY(80vh);
-  text-align: center; font-size: 1.1rem; letter-spacing: 0.04em;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.8); pointer-events: none;
-}
-
 /* Fecho: assinatura do autor */
 .signature {
   position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;

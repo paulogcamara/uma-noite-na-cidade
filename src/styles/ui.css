@@ -1,0 +1,157 @@
+/* Camada de interface fixa, por cima do video de fundo */
+.ui-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  font-family: "Oswald", system-ui, sans-serif;
+}
+
+/* Scrim de legibilidade: escurece base e topo sutilmente para o texto ler sobre qualquer video */
+.ui-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(3, 4, 8, 0.78) 0%, rgba(3, 4, 8, 0) 38%),
+    linear-gradient(to bottom, rgba(3, 4, 8, 0.55) 0%, rgba(3, 4, 8, 0) 22%);
+  pointer-events: none;
+}
+
+/* ----- Narrador (texto da cena) ----- */
+.narrator {
+  position: absolute;
+  left: clamp(1.5rem, 5vw, 5.5rem);
+  bottom: clamp(2.5rem, 9vh, 6.5rem);
+  max-width: min(48ch, 82vw);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.narrator-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #ff4655;
+  margin-bottom: 0.6rem;
+}
+.narrator-title {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
+}
+.narrator-body {
+  margin-top: 0.9rem;
+  font-family: "Oswald", sans-serif;
+  font-weight: 300;
+  font-size: clamp(1rem, 2.1vw, 1.35rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+/* ----- Chrome ----- */
+.chrome-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+}
+.wordmark {
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.act-label {
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.progress-rail {
+  position: absolute;
+  right: clamp(0.9rem, 2vw, 1.6rem);
+  top: 22vh; bottom: 22vh;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.progress-fill {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 0%;
+  background: #2a4a8a;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  transition: opacity 0.6s ease;
+}
+.scroll-arrow {
+  width: 14px; height: 14px;
+  border-right: 2px solid rgba(255, 255, 255, 0.75);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+  transform: rotate(45deg);
+  animation: hintbounce 1.8s ease-in-out infinite;
+}
+@keyframes hintbounce {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.5; }
+  50% { transform: rotate(45deg) translate(4px, 4px); opacity: 1; }
+}
+
+/* Cartao de titulo do ato (ao entrar em cada ato) */
+.act-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  opacity: 0;
+  text-align: center;
+  will-change: opacity;
+}
+.act-card-num {
+  font-weight: 600;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #ff4655;
+}
+.act-card-name {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(3rem, 12vw, 9rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 640px) {
+  .progress-rail { display: none; }
+}

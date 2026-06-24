@@ -1,4 +1,4 @@
-import type { Scene, Act, FrameManifest } from "../core/types";
+import type { Scene, Act, FrameManifest, Narration } from "../core/types";
 import { FrameSequencePlayer } from "../core/frameSequence";
 import { SpiderverseOverlay } from "../core/webglOverlay";
 
@@ -7,7 +7,7 @@ export interface FrameSceneConfig {
   act: Act;
   vh: number;
   manifestUrl: string;       // ex: /media/act2/leap/manifest.json
-  caption?: string;          // microtexto PT-BR opcional
+  narration?: Narration;     // texto exibido pela camada de UI
   webgl?: boolean;           // aplica o shader Spider-Verse (Ato II)
 }
 
@@ -16,25 +16,20 @@ export class FrameSequenceScene implements Scene {
   readonly id: string;
   readonly act: Act;
   readonly vh: number;
+  readonly narration?: Narration;
   private player?: FrameSequencePlayer;
   private overlay?: SpiderverseOverlay;
   private holder!: HTMLElement;
   private cfg: FrameSceneConfig;
 
   constructor(cfg: FrameSceneConfig) {
-    this.id = cfg.id; this.act = cfg.act; this.vh = cfg.vh; this.cfg = cfg;
+    this.id = cfg.id; this.act = cfg.act; this.vh = cfg.vh; this.narration = cfg.narration; this.cfg = cfg;
   }
 
   mount(container: HTMLElement) {
     this.holder = document.createElement("div");
     this.holder.className = "frame-holder";
     container.appendChild(this.holder);
-    if (this.cfg.caption) {
-      const cap = document.createElement("p");
-      cap.className = "scene-caption";
-      cap.textContent = this.cfg.caption;
-      container.appendChild(cap);
-    }
   }
 
   async load() {

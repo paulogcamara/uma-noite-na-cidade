@@ -1,31 +1,28 @@
-import type { Scene, Act } from "../core/types";
+import type { Scene, Act, Narration } from "../core/types";
 import { mapRange } from "../core/math";
 
 export interface ParallaxLayer { src: string; depth: number; } // depth 0 = fundo, 1 = frente
 export interface StaticSceneConfig {
   id: string; act: Act; vh: number;
   layers: ParallaxLayer[];
-  caption?: string;
+  narration?: Narration;
 }
 
 /** Cena estatica com camadas de imagem que deslizam em parallax conforme o progresso. */
 export class StaticParallaxScene implements Scene {
-  readonly id: string; readonly act: Act; readonly vh: number;
+  readonly id: string; readonly act: Act; readonly vh: number; readonly narration?: Narration;
   private cfg: StaticSceneConfig;
   private els: HTMLImageElement[] = [];
   private holder!: HTMLElement;
 
-  constructor(cfg: StaticSceneConfig) { this.id = cfg.id; this.act = cfg.act; this.vh = cfg.vh; this.cfg = cfg; }
+  constructor(cfg: StaticSceneConfig) {
+    this.id = cfg.id; this.act = cfg.act; this.vh = cfg.vh; this.narration = cfg.narration; this.cfg = cfg;
+  }
 
   mount(container: HTMLElement) {
     this.holder = document.createElement("div");
     this.holder.className = "parallax-holder";
     container.appendChild(this.holder);
-    if (this.cfg.caption) {
-      const cap = document.createElement("p");
-      cap.className = "scene-caption"; cap.textContent = this.cfg.caption;
-      container.appendChild(cap);
-    }
   }
 
   async load() {
