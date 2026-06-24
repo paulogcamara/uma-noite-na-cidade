@@ -1,6 +1,7 @@
 import type { Scene, Act, FrameManifest, Narration } from "../core/types";
 import { FrameSequencePlayer } from "../core/frameSequence";
 import { SpiderverseOverlay } from "../core/webglOverlay";
+import { asset } from "../core/asset";
 
 export interface FrameSceneConfig {
   id: string;
@@ -38,6 +39,8 @@ export class FrameSequenceScene implements Scene {
       : this.cfg.manifestUrl;
     const manifest: FrameManifest = await fetch(url)
       .then((r) => (r.ok ? r.json() : fetch(this.cfg.manifestUrl).then((r2) => r2.json())));
+    // o base do manifest e absoluto ("/media/..."); respeita o base do Vite (GitHub Pages)
+    manifest.base = asset(manifest.base);
     this.player = new FrameSequencePlayer(manifest);
     await this.player.load();
     if (this.cfg.webgl) {

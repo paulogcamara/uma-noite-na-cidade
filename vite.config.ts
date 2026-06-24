@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
-// base sera ajustada no deploy (Task 25) para o nome do repo no GitHub Pages
+// base = nome do repo no GitHub Pages (https://paulogcamara.github.io/uma-noite-na-cidade/)
 export default defineConfig({
-  base: "./",
+  base: "/uma-noite-na-cidade/",
   build: { target: "es2022" },
 });

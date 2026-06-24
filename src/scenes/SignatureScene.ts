@@ -1,4 +1,5 @@
 import type { Scene } from "../core/types";
+import { asset } from "../core/asset";
 
 /**
  * Fecho: o nome do autor pendurado por teias na estetica Aranhaverso, balancando como
@@ -13,7 +14,7 @@ export class SignatureScene implements Scene {
   mount(container: HTMLElement) {
     this.el = document.createElement("div");
     this.el.className = "signature";
-    this.el.style.backgroundImage = "url(/media/act3/signature_bg.png)";
+    this.el.style.backgroundImage = `url(${asset("media/act3/signature_bg.png")})`;
     this.el.innerHTML = `
       <div class="hang">
         <svg class="webs" viewBox="0 0 360 320" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
