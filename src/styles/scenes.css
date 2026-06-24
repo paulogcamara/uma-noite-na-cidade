@@ -6,13 +6,61 @@
 .parallax-holder { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
 .parallax-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 
-/* Fecho: assinatura do autor */
+/* Fecho: nome pendurado por teias, estetica Aranhaverso */
 .signature {
-  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 1.2rem; text-align: center;
-  background: linear-gradient(180deg, #1a1410 0%, #4a3a22 60%, #c98b3a 100%);
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background-size: cover; background-position: center;
 }
-.sig-manifesto { max-width: 32ch; font-size: 1.25rem; opacity: 0.92; }
-.sig-name { font-size: clamp(2rem, 6vw, 4rem); letter-spacing: 0.02em; }
-.sig-links { display: flex; gap: 1.5rem; }
-.sig-links a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
+.signature::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 38%, rgba(3,4,8,0) 30%, rgba(3,4,8,0.72) 100%);
+}
+
+/* conjunto pendurado: pivota no topo e balanca como pendulo */
+.hang {
+  position: absolute; top: 0; left: 50%;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: top center;
+  animation: swing 5.5s ease-in-out infinite;
+}
+@keyframes swing {
+  0%, 100% { transform: translateX(-50%) rotate(-2.6deg); }
+  50%      { transform: translateX(-50%) rotate(2.6deg); }
+}
+.webs { width: min(340px, 72vw); height: auto; display: block; }
+.web-strands path {
+  fill: none; stroke: rgba(255,255,255,0.72); stroke-width: 1.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(120,220,255,0.7));
+}
+.web-strands circle { fill: rgba(255,255,255,0.85); }
+
+.sig-name {
+  margin-top: -4px;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  /* aberracao cromatica Aranhaverso */
+  text-shadow: 2px 0 0 #ff2d6b, -2px 0 0 #19e3ff, 0 8px 34px rgba(0,0,0,0.7);
+}
+
+.sig-foot {
+  position: absolute; left: 0; right: 0; bottom: clamp(2rem, 8vh, 5rem);
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center; padding: 0 1.5rem;
+}
+.sig-manifesto {
+  max-width: 36ch; font-family: "Oswald", sans-serif; font-weight: 300;
+  font-size: clamp(1rem, 2.2vw, 1.3rem); color: rgba(255,255,255,0.9);
+  text-shadow: 0 2px 16px rgba(0,0,0,0.85);
+}
+.sig-links { display: flex; gap: 1.6rem; }
+.sig-links a {
+  color: #fff; text-decoration: none; font-family: "Oswald", sans-serif;
+  font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase;
+  border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 3px;
+  pointer-events: auto;
+}
+.sig-links a:hover { border-color: #ff2d6b; }
